@@ -30,7 +30,7 @@ Call this to end execution of a process by using the process id. This will also 
 
 Call this to end execution of the current process until the process with pid target has finished. The call will then return the result of that process (written by `exit(result);`)
 
-`void pass(void);`
+`void yield(void);`
 
 Call this to end the current timeslice and call the scheduler. This does not have to be called normally, as the scheduler will automatically be called on timer interrupts but can perhaps be used to mitigate the effects of busy waiting.
 
