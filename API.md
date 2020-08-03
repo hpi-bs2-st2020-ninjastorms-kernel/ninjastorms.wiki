@@ -1,6 +1,7 @@
 Here you can find the API that can be used to write programs in user mode.
 
 # Syscalls
+Use `#include <syscall.h>` to use these syscalls.
 
 `int32_t syscall(uint32_t number, void *data);`
 
@@ -65,3 +66,15 @@ Print some information on the current layout of the scheduling buffer and tasks 
 `int32_t shutdown(void);`
 
 End execution of all processes.
+
+# Other library functions
+
+In `<thread.h>` you can find the following functions for mutexes:
+
+`void lock_mutex(void *mutex);`
+
+Acquire resource at mutex pointer. If that resource is currently locked, block execution until it is free (busy waiting).
+
+`void unlock_mutex(void *mutex);`
+
+Free resource at mutex pointer, allowing one other process to proceed after `lock_mutex`.
